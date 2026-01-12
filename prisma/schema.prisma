@@ -1,0 +1,26 @@
+// 1. Definisi koneksi ke Database
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 2. Client Generator (Biar TypeScript bisa baca tabel sebagai objek)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 3. Model User (Sesuai diskusi Auth kita tadi)
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  USER
+}
